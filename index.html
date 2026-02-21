@@ -3,9 +3,14 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Modern Counter App</title>
-    <!-- Importing Tailwind CSS for modern, utility-first styling -->
+    <title>Shri Hanuman Japa Counter</title>
+    
+    <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Canvas Confetti (Loaded with defer so it doesn't block the app from showing up) -->
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+    
     <style>
         /* Adding a subtle animation for when the numbers change */
         .pop {
@@ -16,29 +21,58 @@
             50% { transform: scale(1.1); }
             100% { transform: scale(1); }
         }
+        
+        /* Special celebration glow for hitting the limit */
+        .celebrate-glow {
+            animation: glow 1.5s ease-in-out infinite alternate;
+        }
+        @keyframes glow {
+            from { 
+                text-shadow: 0 0 10px #fef08a, 0 0 20px #f97316; 
+                transform: scale(1.1); 
+            }
+            to { 
+                text-shadow: 0 0 20px #fef08a, 0 0 30px #ea580c, 0 0 40px #c2410c; 
+                transform: scale(1.2); 
+            }
+        }
+
+        /* Divine background */
+        .divine-bg {
+            background-image: radial-gradient(circle at top, #ffedd5 0%, #fed7aa 50%, #fdba74 100%);
+        }
     </style>
 </head>
-<body class="bg-slate-100 min-h-screen flex items-center justify-center p-4 selection:bg-blue-200">
+<body class="divine-bg min-h-screen flex items-center justify-center p-4 selection:bg-orange-200 overflow-hidden font-sans">
 
     <!-- Main Counter Container -->
-    <main class="bg-white rounded-3xl shadow-xl border border-slate-100 p-8 md:p-12 w-full max-w-sm text-center transform transition-all hover:shadow-2xl">
+    <main class="bg-white/90 backdrop-blur-sm rounded-3xl shadow-2xl border-2 border-orange-300 p-6 md:p-12 w-full max-w-md text-center transform transition-all hover:shadow-orange-500/20 relative z-10">
         
+        <!-- Divine Mantra -->
+        <div class="mb-6 pb-6 border-b border-orange-200">
+            <div class="text-orange-500 text-3xl mb-3">🕉️</div>
+            <p class="text-orange-800 font-bold text-sm md:text-base leading-relaxed tracking-wide">
+                ತ್ವಮಸ್ಮಿನ್‌ ಕಾರ್ಯನಿರ್ಯೋಗೇ ಪ್ರಮಾಣಂ ಹರಿಸತ್ತಮ |<br>
+                ಹನುಮನ್ ಯತ್ನಮಾಸ್ಥಾಯ ದುಃಖಕ್ಷಯಕರೋ ಭವ ||
+            </p>
+        </div>
+
         <!-- Header -->
-        <h1 class="text-2xl font-bold text-slate-700 tracking-tight mb-2">Simple Counter</h1>
-        <p class="text-slate-400 text-sm mb-8">Keep track of your numbers</p>
+        <h1 class="text-2xl md:text-3xl font-bold text-orange-700 tracking-tight mb-2">Shri Hanuman Japa Counter</h1>
+        <p class="text-orange-500 font-medium text-sm mb-8">Limit: 108</p>
 
         <!-- Counter Display Area -->
-        <div class="bg-slate-50 rounded-2xl py-8 px-4 mb-8 shadow-inner">
-            <span id="counter-value" class="text-7xl font-black text-slate-800 tabular-nums transition-colors duration-300">
+        <div class="bg-gradient-to-br from-orange-50 to-orange-100 rounded-2xl py-8 px-4 mb-8 shadow-inner border border-orange-200 min-h-[160px] flex items-center justify-center select-none">
+            <span id="counter-value" class="text-7xl font-black text-orange-700 tabular-nums transition-colors duration-300">
                 0
             </span>
         </div>
 
         <!-- Controls -->
-        <div class="flex items-center justify-center gap-4">
+        <div class="flex items-center justify-center gap-3 md:gap-4">
             <!-- Decrease Button -->
             <button id="btn-decrease" 
-                class="flex-1 bg-red-100 hover:bg-red-500 text-red-600 hover:text-white font-bold text-2xl py-4 rounded-xl shadow-sm hover:shadow transition-all duration-200 active:scale-95 flex items-center justify-center"
+                class="flex-1 bg-orange-100 hover:bg-orange-500 text-orange-600 hover:text-white font-bold text-2xl py-4 rounded-xl shadow-sm hover:shadow transition-all duration-200 active:scale-95 flex items-center justify-center touch-manipulation select-none"
                 aria-label="Decrease count">
                 <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="3">
                     <path stroke-linecap="round" stroke-linejoin="round" d="M20 12H4" />
@@ -47,14 +81,14 @@
 
             <!-- Reset Button -->
             <button id="btn-reset" 
-                class="flex-none bg-slate-200 hover:bg-slate-600 text-slate-600 hover:text-white font-semibold text-sm px-6 py-4 rounded-xl shadow-sm hover:shadow transition-all duration-200 active:scale-95"
+                class="flex-none bg-orange-50 hover:bg-orange-200 text-orange-800 hover:text-orange-900 font-semibold text-sm px-4 md:px-6 py-4 rounded-xl shadow-sm border border-orange-200 hover:shadow transition-all duration-200 active:scale-95 touch-manipulation select-none"
                 aria-label="Reset count">
                 RESET
             </button>
 
             <!-- Increase Button -->
             <button id="btn-increase" 
-                class="flex-1 bg-green-100 hover:bg-green-500 text-green-600 hover:text-white font-bold text-2xl py-4 rounded-xl shadow-sm hover:shadow transition-all duration-200 active:scale-95 flex items-center justify-center"
+                class="flex-1 bg-gradient-to-r from-orange-500 to-red-500 hover:from-orange-600 hover:to-red-600 text-white font-bold text-2xl py-4 rounded-xl shadow-md shadow-orange-500/30 hover:shadow-lg hover:shadow-orange-500/50 transition-all duration-200 active:scale-95 flex items-center justify-center disabled:opacity-50 disabled:cursor-not-allowed disabled:hover:from-orange-500 disabled:hover:to-red-500 touch-manipulation select-none"
                 aria-label="Increase count">
                 <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="3">
                     <path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4" />
@@ -65,48 +99,111 @@
 
     <!-- Application Logic -->
     <script>
-        // Initialize state
-        let count = 0;
+        // Wrapping everything in an event listener ensures the page loads visually first
+        document.addEventListener('DOMContentLoaded', () => {
+            // Initialize state
+            let count = 0;
+            const MAX_COUNT = 108;
 
-        // Select DOM elements
-        const valueDisplay = document.getElementById('counter-value');
-        const btnDecrease = document.getElementById('btn-decrease');
-        const btnReset = document.getElementById('btn-reset');
-        const btnIncrease = document.getElementById('btn-increase');
+            // Select DOM elements
+            const valueDisplay = document.getElementById('counter-value');
+            const btnDecrease = document.getElementById('btn-decrease');
+            const btnReset = document.getElementById('btn-reset');
+            const btnIncrease = document.getElementById('btn-increase');
 
-        // Function to update the UI based on the current count
-        function updateDisplay() {
-            // Update the text content
-            valueDisplay.textContent = count;
+            // Function to update the UI based on the current count
+            function updateDisplay() {
+                if (!valueDisplay) return; // Safety check
+                
+                // Update the text content
+                valueDisplay.textContent = count;
 
-            // Trigger the subtle pop animation
-            valueDisplay.classList.remove('pop');
-            void valueDisplay.offsetWidth; // Trigger a reflow to restart the animation
-            valueDisplay.classList.add('pop');
+                // Trigger the subtle pop animation if limit is not reached
+                if (count !== MAX_COUNT) {
+                    valueDisplay.classList.remove('pop');
+                    void valueDisplay.offsetWidth; // Trigger a reflow to restart the animation
+                    valueDisplay.classList.add('pop');
+                }
 
-            // Dynamically change text color based on whether the number is positive, negative, or zero
-            if (count > 0) {
-                valueDisplay.className = "text-7xl font-black text-green-600 tabular-nums transition-colors duration-300 pop";
-            } else if (count < 0) {
-                valueDisplay.className = "text-7xl font-black text-red-600 tabular-nums transition-colors duration-300 pop";
-            } else {
-                valueDisplay.className = "text-7xl font-black text-slate-800 tabular-nums transition-colors duration-300 pop";
+                // Handle disable states for the increase button
+                if (btnIncrease) {
+                    btnIncrease.disabled = (count >= MAX_COUNT);
+                }
+
+                // Dynamically change text color based on whether the number is positive, negative, zero, or maxed out
+                if (count === MAX_COUNT) {
+                    valueDisplay.className = "text-7xl font-black text-orange-600 tabular-nums transition-colors duration-300 celebrate-glow";
+                } else if (count > 0) {
+                    valueDisplay.className = "text-7xl font-black text-orange-700 tabular-nums transition-colors duration-300 pop";
+                } else if (count < 0) {
+                    valueDisplay.className = "text-7xl font-black text-red-600 tabular-nums transition-colors duration-300 pop";
+                } else {
+                    valueDisplay.className = "text-7xl font-black text-orange-800 tabular-nums transition-colors duration-300 pop";
+                }
             }
-        }
 
-        // Event Listeners for the buttons
-        btnDecrease.addEventListener('click', () => {
-            count--;
-            updateDisplay();
-        });
+            // Confetti Celebration Function
+            function triggerCelebration() {
+                // Safety check in case the confetti script was blocked by an adblocker
+                if (typeof confetti === 'undefined') return; 
+                
+                var duration = 3 * 1000;
+                var animationEnd = Date.now() + duration;
+                // Saffron, red, and yellow confetti colors
+                var defaults = { startVelocity: 30, spread: 360, ticks: 60, zIndex: 100, colors: ['#ea580c', '#f97316', '#fbbf24', '#ef4444'] };
 
-        btnIncrease.addEventListener('click', () => {
-            count++;
-            updateDisplay();
-        });
+                var interval = setInterval(function() {
+                    var timeLeft = animationEnd - Date.now();
 
-        btnReset.addEventListener('click', () => {
-            count = 0;
+                    if (timeLeft <= 0) {
+                        return clearInterval(interval);
+                    }
+
+                    var particleCount = 50 * (timeLeft / duration);
+                    
+                    // Fire from left side
+                    confetti(Object.assign({}, defaults, { 
+                        particleCount, 
+                        origin: { x: Math.random() * (0.3 - 0.1) + 0.1, y: Math.random() - 0.2 } 
+                    }));
+                    // Fire from right side
+                    confetti(Object.assign({}, defaults, { 
+                        particleCount, 
+                        origin: { x: Math.random() * (0.9 - 0.7) + 0.7, y: Math.random() - 0.2 } 
+                    }));
+                }, 250);
+            }
+
+            // Event Listeners for the buttons
+            if (btnDecrease) {
+                btnDecrease.addEventListener('click', () => {
+                    count--;
+                    updateDisplay();
+                });
+            }
+
+            if (btnIncrease) {
+                btnIncrease.addEventListener('click', () => {
+                    if (count < MAX_COUNT) {
+                        count++;
+                        updateDisplay();
+                        
+                        // Trigger animation if max count is reached
+                        if (count === MAX_COUNT) {
+                            triggerCelebration();
+                        }
+                    }
+                });
+            }
+
+            if (btnReset) {
+                btnReset.addEventListener('click', () => {
+                    count = 0;
+                    updateDisplay();
+                });
+            }
+            
+            // Initial call to set up the display correctly on load
             updateDisplay();
         });
     </script>
