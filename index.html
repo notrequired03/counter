@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Modern Counter App</title>
+    <!-- Importing Tailwind CSS for modern, utility-first styling -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        /* Adding a subtle animation for when the numbers change */
+        .pop {
+            animation: pop 0.2s ease-in-out;
+        }
+        @keyframes pop {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+            100% { transform: scale(1); }
+        }
+    </style>
+</head>
+<body class="bg-slate-100 min-h-screen flex items-center justify-center p-4 selection:bg-blue-200">
+
+    <!-- Main Counter Container -->
+    <main class="bg-white rounded-3xl shadow-xl border border-slate-100 p-8 md:p-12 w-full max-w-sm text-center transform transition-all hover:shadow-2xl">
+        
+        <!-- Header -->
+        <h1 class="text-2xl font-bold text-slate-700 tracking-tight mb-2">Simple Counter</h1>
+        <p class="text-slate-400 text-sm mb-8">Keep track of your numbers</p>
+
+        <!-- Counter Display Area -->
+        <div class="bg-slate-50 rounded-2xl py-8 px-4 mb-8 shadow-inner">
+            <span id="counter-value" class="text-7xl font-black text-slate-800 tabular-nums transition-colors duration-300">
+                0
+            </span>
+        </div>
+
+        <!-- Controls -->
+        <div class="flex items-center justify-center gap-4">
+            <!-- Decrease Button -->
+            <button id="btn-decrease" 
+                class="flex-1 bg-red-100 hover:bg-red-500 text-red-600 hover:text-white font-bold text-2xl py-4 rounded-xl shadow-sm hover:shadow transition-all duration-200 active:scale-95 flex items-center justify-center"
+                aria-label="Decrease count">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="3">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M20 12H4" />
+                </svg>
+            </button>
+
+            <!-- Reset Button -->
+            <button id="btn-reset" 
+                class="flex-none bg-slate-200 hover:bg-slate-600 text-slate-600 hover:text-white font-semibold text-sm px-6 py-4 rounded-xl shadow-sm hover:shadow transition-all duration-200 active:scale-95"
+                aria-label="Reset count">
+                RESET
+            </button>
+
+            <!-- Increase Button -->
+            <button id="btn-increase" 
+                class="flex-1 bg-green-100 hover:bg-green-500 text-green-600 hover:text-white font-bold text-2xl py-4 rounded-xl shadow-sm hover:shadow transition-all duration-200 active:scale-95 flex items-center justify-center"
+                aria-label="Increase count">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="3">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4" />
+                </svg>
+            </button>
+        </div>
+    </main>
+
+    <!-- Application Logic -->
+    <script>
+        // Initialize state
+        let count = 0;
+
+        // Select DOM elements
+        const valueDisplay = document.getElementById('counter-value');
+        const btnDecrease = document.getElementById('btn-decrease');
+        const btnReset = document.getElementById('btn-reset');
+        const btnIncrease = document.getElementById('btn-increase');
+
+        // Function to update the UI based on the current count
+        function updateDisplay() {
+            // Update the text content
+            valueDisplay.textContent = count;
+
+            // Trigger the subtle pop animation
+            valueDisplay.classList.remove('pop');
+            void valueDisplay.offsetWidth; // Trigger a reflow to restart the animation
+            valueDisplay.classList.add('pop');
+
+            // Dynamically change text color based on whether the number is positive, negative, or zero
+            if (count > 0) {
+                valueDisplay.className = "text-7xl font-black text-green-600 tabular-nums transition-colors duration-300 pop";
+            } else if (count < 0) {
+                valueDisplay.className = "text-7xl font-black text-red-600 tabular-nums transition-colors duration-300 pop";
+            } else {
+                valueDisplay.className = "text-7xl font-black text-slate-800 tabular-nums transition-colors duration-300 pop";
+            }
+        }
+
+        // Event Listeners for the buttons
+        btnDecrease.addEventListener('click', () => {
+            count--;
+            updateDisplay();
+        });
+
+        btnIncrease.addEventListener('click', () => {
+            count++;
+            updateDisplay();
+        });
+
+        btnReset.addEventListener('click', () => {
+            count = 0;
+            updateDisplay();
+        });
+    </script>
+</body>
+</html>
